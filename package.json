@@ -1,0 +1,19 @@
+{
+  "name": "studyhub",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node ./bin/www"
+  },
+  "dependencies": {
+    "cookie-parser": "~1.4.4",
+    "debug": "~2.6.9",
+    "dotenv": "^18.0.10",
+    "ejs": "^3.1.10",
+    "express": "^4.22.3",
+    "express-ejs-layouts": "^2.5.1",
+    "http-errors": "~1.6.3",
+    "mongoose": "^9.13.1",
+    "morgan": "^1.12.1"
+  }
+}
