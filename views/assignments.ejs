@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+  <body>
+    <h1><%= title %></h1>
+
+    <h2>All Assignments</h2>
+
+    <% if (assignments.length === 0) { %>
+      <p>No assignments have been added yet.</p>
+    <% } else { %>
+      <% assignments.forEach(function(assignment) { %>
+        <div>
+          <h3><%= assignment.title %></h3>
+          <p><strong>Course:</strong> <%= assignment.course %></p>
+          <p><strong>Description:</strong> <%= assignment.description %></p>
+          <p><strong>Due Date:</strong> <%= assignment.dueDate.toDateString() %></p>
+          <p><strong>Priority:</strong> <%= assignment.priority %></p>
+          <p><strong>Status:</strong> <%= assignment.status %></p>
+        </div>
+        <hr>
+      <% }); %>
+    <% } %>
+
+  </body>
+</html>

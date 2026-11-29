@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+  <body>
+    <h1><%= title %></h1>
+
+    <form action="/assignments" method="POST">
+
+      <label>Assignment Title:</label>
+      <input type="text" name="title" required>
+      <br><br>
+
+      <label>Course:</label>
+      <input type="text" name="course" required>
+      <br><br>
+
+      <label>Description:</label>
+      <textarea name="description" required></textarea>
+      <br><br>
+
+      <label>Due Date:</label>
+      <input type="date" name="dueDate" required>
+      <br><br>
+
+      <label>Priority:</label>
+      <select name="priority" required>
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+      </select>
+      <br><br>
+
+      <label>Status:</label>
+      <select name="status" required>
+        <option value="Not Started">Not Started</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+      </select>
+      <br><br>
+
+      <button type="submit">Save Assignment</button>
+
+    </form>
+
+  </body>
+</html>
