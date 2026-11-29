@@ -28,6 +28,7 @@ var assignmentSchema = new mongoose.Schema({
     status: {
         type: String,
         enum: ['Not Started', 'In Progress', 'Completed'],
+        required: true,
         default: 'Not Started'
     }
 });

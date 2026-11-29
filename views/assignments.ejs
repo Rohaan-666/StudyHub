@@ -2,31 +2,74 @@
 <html>
   <head>
     <title><%= title %></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="/stylesheets/style.css" />
   </head>
   <body>
-    <h1><%= title %></h1>
+    <%- include('partials/header') %>
 
-    <h2>All Assignments</h2>
+    <main class="assignments-page">
+      <h1>Assignment Directory</h1>
 
-    <% if (assignments.length === 0) { %>
-      <p>No assignments have been added yet.</p>
-    <% } else { %>
-      <% assignments.forEach(function(assignment) { %>
-        <div>
-          <h3><%= assignment.title %></h3>
-          <p><strong>Course:</strong> <%= assignment.course %></p>
-          <p><strong>Description:</strong> <%= assignment.description %></p>
-          <p><strong>Due Date:</strong> <%= assignment.dueDate.toDateString() %></p>
-          <p><strong>Priority:</strong> <%= assignment.priority %></p>
-          <p><strong>Status:</strong> <%= assignment.status %></p>
-          
-          <a href="/assignments/<%= assignment._id %>/edit">Edit Assignment</a>
-          <a href="/assignments/<%= assignment._id %>/delete">Delete Assignment</a>
+      <h2>All Assignments</h2>
+      <div class="add-assignment-button">
+      <a href="/assignments/new" class="home-button add-button">+ Add New Assignment</a>
+      </div>
+
+      <% if (assignments.length === 0) { %>
+
+        <div class="empty-message">
+          <h3>No assignments yet</h3>
+          <p>You haven't added any assignments. Start by adding one!</p>
         </div>
-        <hr>
-      <% }); %>
-    <% } %>
 
+      <% } else { %>
+
+        <div class="assignment-list">
+
+          <% assignments.forEach(function(assignment) { %>
+
+            <div class="assignment-card">
+
+              <div class="assignment-info">
+                <h2><%= assignment.title %></h2>
+                <p>Course: <%= assignment.course %></p>
+                <p>Description: <%= assignment.description %></p>
+              </div>
+
+              <div class="assignment-details">
+                <p>Due: <%= assignment.dueDate.toDateString() %></p>
+                <p>Priority: <%= assignment.priority %></p>
+
+                <p>
+                  Status:
+
+                  <% if (assignment.status === 'Completed') { %>
+                    <span class="status-badge status-completed">Completed</span>
+                  <% } else if (assignment.status === 'In Progress') { %>
+                    <span class="status-badge status-progress">In Progress</span>
+                  <% } else { %>
+                    <span class="status-badge status-not-started">Not Started</span>
+                  <% } %>
+
+                </p>
+              </div>
+
+              <div class="assignment-actions">
+                <a href="/assignments/<%= assignment._id %>/edit" class="edit-button">Edit</a>
+                <a href="/assignments/<%= assignment._id %>/delete" class="delete-button">Delete</a>
+              </div>
+
+            </div>
+
+          <% }); %>
+
+        </div>
+
+      <% } %>
+    </main>
+
+   <%- include('partials/footer') %>
   </body>
 </html>

@@ -14,6 +14,10 @@ router.get('/new', function(req, res, next) {
 router.get('/:id/delete', function(req, res, next) {
   Assignment.findById(req.params.id)
     .then(function(assignment) {
+      if (!assignment) {
+        return res.status(404).send('Assignment not found');
+      }
+
       res.render('delete-confirmation', {
         title: 'Delete Assignment',
         assignment: assignment
@@ -27,7 +31,11 @@ router.get('/:id/delete', function(req, res, next) {
 // POST delete assignment
 router.post('/:id/delete', function(req, res, next) {
   Assignment.findByIdAndDelete(req.params.id)
-    .then(function() {
+    .then(function(assignment) {
+      if (!assignment) {
+        return res.status(404).send('Assignment not found');
+      }
+
       res.redirect('/assignments');
     })
     .catch(function(err) {
@@ -39,6 +47,10 @@ router.post('/:id/delete', function(req, res, next) {
 router.get('/:id/edit', function(req, res, next) {
   Assignment.findById(req.params.id)
     .then(function(assignment) {
+      if (!assignment) {
+        return res.status(404).send('Assignment not found');
+      }
+
       res.render('edit-assignment', {
         title: 'Edit Assignment',
         assignment: assignment
@@ -78,8 +90,14 @@ router.post('/:id', function(req, res, next) {
     dueDate: req.body.dueDate,
     priority: req.body.priority,
     status: req.body.status
+  }, {
+    runValidators: true
   })
-    .then(function() {
+    .then(function(assignment) {
+      if (!assignment) {
+        return res.status(404).send('Assignment not found');
+      }
+
       res.redirect('/assignments');
     })
     .catch(function(err) {

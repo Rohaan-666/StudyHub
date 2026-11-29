@@ -2,48 +2,71 @@
 <html>
   <head>
     <title><%= title %></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="/stylesheets/style.css" />
   </head>
   <body>
-    <h1><%= title %></h1>
+    <%- include('partials/header') %>
 
-    <form action="/assignments" method="POST">
+    <main class="form-page">
+      <h1>Add Assignment</h1>
+      <p class="page-description">Enter your assignment details below.</p>
 
-      <label>Assignment Title:</label>
-      <input type="text" name="title" required>
-      <br><br>
+      <form action="/assignments" method="POST" class="assignment-form">
 
-      <label>Course:</label>
-      <input type="text" name="course" required>
-      <br><br>
+        <div class="form-row">
+          <div class="form-column">
+            <label>Assignment Title:</label>
+            <input type="text" name="title" required>
+          </div>
 
-      <label>Description:</label>
-      <textarea name="description" required></textarea>
-      <br><br>
+          <div class="form-column">
+            <label>Course:</label>
+            <input type="text" name="course" required>
+          </div>
+        </div>
 
-      <label>Due Date:</label>
-      <input type="date" name="dueDate" required>
-      <br><br>
+        <div class="form-row">
+          <div class="form-full">
+            <label>Description:</label>
+            <textarea name="description" required></textarea>
+          </div>
+        </div>
 
-      <label>Priority:</label>
-      <select name="priority" required>
-        <option value="Low">Low</option>
-        <option value="Medium">Medium</option>
-        <option value="High">High</option>
-      </select>
-      <br><br>
+        <div class="form-row">
+          <div class="form-column-third">
+            <label>Due Date:</label>
+            <input type="date" name="dueDate" required>
+          </div>
 
-      <label>Status:</label>
-      <select name="status" required>
-        <option value="Not Started">Not Started</option>
-        <option value="In Progress">In Progress</option>
-        <option value="Completed">Completed</option>
-      </select>
-      <br><br>
+          <div class="form-column-third">
+            <label>Priority:</label>
+            <select name="priority" required>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
 
-      <button type="submit">Save Assignment</button>
+          <div class="form-column-third">
+            <label>Status:</label>
+            <select name="status" required>
+              <option value="Not Started">Not Started</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
 
-    </form>
+        <div class="form-buttons">
+          <button type="submit" class="save-button">+ Add Assignment</button>
+          <a href="/assignments" class="cancel-button">Cancel</a>
+        </div>
 
+      </form>
+    </main>
+
+    <%- include('partials/footer') %>
   </body>
 </html>

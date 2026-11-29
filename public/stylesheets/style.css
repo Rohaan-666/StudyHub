@@ -1,8 +1,690 @@
+/* General page styling */
 body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #F5EFE6;
+  color: #4A3425;
 }
 
-a {
-  color: #00B7FF;
+/* Header */
+header {
+  background-color: #FFF9F2;
+  padding: 20px 60px;
+  border-bottom: 1px solid #D6C2A8;
+}
+
+header h2 {
+  display: inline-block;
+  margin: 0;
+  font-size: 26px;
+}
+
+nav {
+  float: right;
+  margin-top: 5px;
+}
+
+nav a {
+  color: #4A3425;
+  text-decoration: none;
+  margin-left: 25px;
+  font-size: 16px;
+}
+
+nav a:hover {
+  color: #A65335;
+}
+
+/* Homepage content */
+.home-content {
+  padding: 100px 60px;
+  overflow: auto;
+  min-height: 600px;
+  box-sizing: border-box;
+}
+
+.home-text {
+  float: left;
+  width: 48%;
+  padding-top: 40px;
+}
+
+.home-text h1 {
+  font-size: 42px;
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+.home-text p {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #6B5746;
+  margin-bottom: 30px;
+}
+
+/* Browse assignments button */
+.home-button {
+  display: inline-block;
+  background-color: #8B6F52;
+  color: white;
+  text-decoration: none;
+  padding: 24px 45px;
+  border-radius: 6px;
+  font-size: 16px;
+  
+}
+
+.home-button:hover {
+  background-color: #6F543C;
+}
+
+/* Homepage Browse Assignments button */
+.browse-button {
+  margin-left: 203px;
+}
+
+/* Assignment Directory Add New Assignment button */
+.add-assignment-button {
+  display: block;
+  width: 100%;
+  margin-top: 15px;
+  margin-bottom: 25px;
+}
+
+.add-button {
+  margin-left: 0;
+}
+
+.home-text {
+  position: relative;
+}
+
+.add-assignment-button {
+  display: block;
+  width: 100%;
+  margin-top: 15px;
+  margin-bottom: 25px;
+}
+
+/* Homepage photo placeholder */
+.home-image {
+  float: right;
+  width: 45%;
+  height: 350px;
+  background-color: #D6C2A8;
+  border-radius: 10px;
+  text-align: center;
+  box-sizing: border-box;
+  color: #4A3425;
+  overflow: hidden;
+}
+
+.home-image img {
+  width: 82%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Footer */
+footer {
+  background-color: #FFF9F2;
+  text-align: center;
+  padding: 20px;
+  border-top: 1px solid #D6C2A8;
+  color: #6B5746;
+}
+
+/* Assignment Directory */
+.assignments-page {
+  padding: 50px 60px;
+}
+
+.assignments-page h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.page-description {
+  color: #6B5746;
+  font-size: 17px;
+  margin-bottom: 25px;
+}
+
+/* Assignment cards */
+.assignment-list {
+  margin-top: 35px;
+}
+
+.assignment-card {
+  background-color: #FFF9F2;
+  border: 1px solid #D6C2A8;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  overflow: auto;
+}
+
+/* Left section of assignment card */
+.assignment-info {
+  float: left;
+  width: 45%;
+  padding-right: 20px;
+  box-sizing: border-box;
+}
+
+.assignment-info h2 {
+  color: #8B6F52;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.assignment-info p {
+  color: #4A3425;
+  line-height: 1.5;
+  margin: 8px 0;
+  font-size: 15px;
+}
+
+/* Middle section of assignment card */
+.assignment-details {
+  float: left;
+  width: 32%;
+  padding: 5px 20px;
+  border-left: 1px solid #D6C2A8;
+  border-right: 1px solid #D6C2A8;
+  box-sizing: border-box;
+}
+
+.assignment-details p {
+  margin: 12px 0;
+  font-size: 15px;
+}
+
+/* Status badges */
+.status-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.status-completed {
+  background-color: #D9EAD3;
+  color: #356B32;
+}
+
+.status-progress {
+  background-color: #FCE8B2;
+  color: #856404;
+}
+
+.status-not-started {
+  background-color: #D9EAF7;
+  color: #245477;
+}
+
+/* Right section of assignment card */
+.assignment-actions {
+  float: right;
+  width: 23%;
+  text-align: center;
+  padding-top: 15px;
+  box-sizing: border-box;
+}
+
+.edit-button,
+.delete-button {
+  display: block;
+  width: 90px;
+  padding: 11px 15px;
+  border-radius: 5px;
+  text-decoration: none;
+  color: white;
+  margin: 8px auto;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.edit-button {
+  background-color: #8B6F52;
+}
+
+.edit-button:hover {
+  background-color: #6F543C;
+}
+
+.delete-button {
+  background-color: #A65335;
+}
+
+.delete-button:hover {
+  background-color: #843D27;
+}
+
+/* Empty assignment message */
+.empty-message {
+  background-color: #FFF9F2;
+  border: 1px solid #D6C2A8;
+  border-radius: 10px;
+  padding: 25px;
+  margin-top: 35px;
+}
+
+/* Add and Edit Assignment Forms */
+.form-page {
+  padding: 50px 60px;
+  text-align: center;
+}
+
+.form-page h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.form-page .page-description {
+  text-align: center;
+}
+
+.assignment-form {
+  background-color: #FFF9F2;
+  border: 1px solid #D6C2A8;
+  border-radius: 10px;
+  padding: 30px;
+  margin: 30px auto 0 auto;
+  width: 100%;
+  max-width: 900px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+/* Form row layouts */
+.form-row {
+  overflow: auto;
+  margin-bottom: 20px;
+}
+
+.form-column {
+  float: left;
+  width: 48%;
+  margin-right: 4%;
+  box-sizing: border-box;
+}
+
+.form-column:last-child {
+  margin-right: 0;
+}
+
+.form-full {
+  width: 100%;
+}
+
+.form-column-third {
+  float: left;
+  width: 31%;
+  margin-right: 3.5%;
+  box-sizing: border-box;
+}
+
+.form-column-third:last-child {
+  margin-right: 0;
+}
+
+/* Form labels and fields */
+.assignment-form label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+  margin-top: 0;
+}
+
+.assignment-form input,
+.assignment-form textarea,
+.assignment-form select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #D6C2A8;
+  border-radius: 5px;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  background-color: white;
+}
+
+.assignment-form textarea {
+  height: 100px;
+}
+
+/* Form buttons */
+.form-buttons {
+  margin-top: 25px;
+}
+
+.save-button {
+  display: inline-block;
+  background-color: #8B6F52;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 13px 22px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.save-button:hover {
+  background-color: #6F543C;
+}
+
+.form-buttons .cancel-button {
+  display: inline-block;
+  background-color: #D6C2A8;
+  color: #4A3425;
+  padding: 13px 22px;
+  border-radius: 5px;
+  text-decoration: none;
+  margin-left: 10px;
+}
+
+.form-buttons .cancel-button:hover {
+  background-color: #C5AD90;
+}
+
+/* Delete Confirmation Page */
+.delete-page {
+  padding: 70px 20px;
+}
+
+.delete-card {
+  background-color: #FFF9F2;
+  border: 1px solid #D6C2A8;
+  border-radius: 10px;
+  padding: 35px;
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.delete-card h1 {
+  color: #4A3425;
+}
+
+.delete-card h2 {
+  color: #A65335;
+}
+
+.delete-card p {
+  color: #6B5746;
+  line-height: 1.6;
+}
+
+.delete-details {
+  background-color: #F5EFE6;
+  padding: 15px;
+  border-radius: 6px;
+  margin: 25px 0;
+  text-align: left;
+}
+
+.delete-actions {
+  margin-top: 25px;
+}
+
+.confirm-delete-button {
+  background-color: #A65335;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 12px 20px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.confirm-delete-button:hover {
+  background-color: #843D27;
+}
+
+.cancel-button {
+  display: inline-block;
+  margin-top: 20px;
+  color: #8B6F52;
+  text-decoration: none;
+}
+
+.cancel-button:hover {
+  color: #4A3425;
+  text-decoration: underline;
+}
+
+/* Mobile Phone Layout */
+@media screen and (max-width: 600px) {
+
+  /* Header */
+  header {
+    padding: 18px 20px;
+  }
+
+  header h2 {
+    display: block;
+    margin-bottom: 15px;
+  }
+
+  nav {
+    float: none;
+    margin-top: 10px;
+  }
+
+  nav a {
+    margin-left: 0;
+    margin-right: 15px;
+    font-size: 14px;
+  }
+
+  /* Homepage */
+  .home-content {
+    padding: 40px 20px;
+    min-height: 650px;
+  }
+
+  .home-text {
+    float: none;
+    width: 100%;
+    padding-top: 10px;
+  }
+
+  .home-text h1 {
+    font-size: 30px;
+  }
+
+  .home-text p {
+    font-size: 16px;
+  }
+
+  .home-image {
+    float: none;
+    width: 100%;
+    height: 200px;
+    padding-top: 80px;
+    margin-top: 30px;
+  }
+
+  /* Assignment Directory */
+  .assignments-page {
+    padding: 35px 20px;
+  }
+
+  .assignments-page h1 {
+    font-size: 28px;
+  }
+
+  .assignment-card {
+    padding: 18px;
+  }
+
+  .assignment-info {
+    float: none;
+    width: 100%;
+    padding-right: 0;
+    overflow-wrap: break-word;
+  }
+
+  .assignment-details {
+    float: none;
+    width: 100%;
+    border-left: none;
+    border-right: none;
+    border-top: 1px solid #D6C2A8;
+    border-bottom: 1px solid #D6C2A8;
+    padding: 12px 0;
+    margin-top: 15px;
+  }
+
+  .assignment-actions {
+    float: none;
+    width: 100%;
+    padding-top: 12px;
+    text-align: left;
+  }
+
+  .edit-button,
+  .delete-button {
+    display: inline-block;
+    margin: 5px 8px 5px 0;
+  }
+
+  /* Add and Edit Forms */
+  .form-page {
+    padding: 35px 15px;
+  }
+
+  .form-page h1 {
+    font-size: 28px;
+  }
+
+  .assignment-form {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .form-column {
+    float: none;
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 18px;
+  }
+
+  .form-column-third {
+    float: none;
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 18px;
+  }
+
+  .form-full {
+    width: 100%;
+  }
+
+  .form-buttons {
+    text-align: center;
+  }
+
+  .form-buttons .save-button {
+    margin-bottom: 10px;
+  }
+
+  /* Delete Confirmation */
+  .delete-page {
+    padding: 35px 15px;
+  }
+
+  .delete-card {
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  /* Footer */
+  footer {
+    padding: 18px 10px;
+    font-size: 13px;
+  }
+
+}
+
+/* Tablet Layout */
+@media screen and (min-width: 601px) and (max-width: 900px) {
+
+  /* Header */
+  header {
+    padding: 20px 35px;
+  }
+
+  /* Homepage */
+  .home-content {
+    padding: 70px 35px;
+    min-height: 550px;
+  }
+
+  .home-text {
+    width: 48%;
+  }
+
+  .home-text h1 {
+    font-size: 36px;
+  }
+
+  .home-image {
+    width: 42%;
+  }
+
+  /* Assignment Directory */
+  .assignments-page {
+    padding: 40px 35px;
+  }
+
+  .assignment-card {
+    padding: 18px;
+  }
+
+  .assignment-info {
+    width: 42%;
+    padding-right: 12px;
+  }
+
+  .assignment-details {
+    width: 34%;
+    padding: 5px 12px;
+  }
+
+  .assignment-actions {
+    width: 24%;
+  }
+
+  .edit-button,
+  .delete-button {
+    padding: 10px 12px;
+  }
+
+  /* Add and Edit Forms */
+  .form-page {
+    padding: 40px 30px;
+  }
+
+  .assignment-form {
+    width: 100%;
+    max-width: 850px;
+  }
+
+  /* Delete Confirmation */
+  .delete-card {
+    max-width: 550px;
+  }
+
+}
+
+/* Keep homepage button in its original position on phones and tablets */
+@media screen and (max-width: 900px) {
+  .browse-button {
+    margin-left: 0;
+  }
 }

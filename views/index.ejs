@@ -2,10 +2,38 @@
 <html>
   <head>
     <title><%= title %></title>
-    <link rel='stylesheet' href='/stylesheets/style.css' />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/stylesheets/style.css" />
   </head>
+
   <body>
-    <h1><%= title %></h1>
-    <p>Welcome to <%= title %></p>
+
+    <%- include('partials/header') %>
+
+    <main>
+      <section class="home-content">
+
+        <div class="home-text">
+          <h1>📜Assignments Organized📜</h1>
+
+          <p>
+            Organize your coursework, track deadlines and stay focused on your academic goals with StudyHub every single day.
+          </p>
+
+          <a href="/assignments" class="home-button browse-button">
+            Browse Assignments
+          </a>
+        </div>
+
+        <div class="home-image">
+          <img src="/images/studyhub.png" alt="StudyHub illustration">
+        </div>
+
+      </section>
+    </main>
+
+    <%- include('partials/footer') %>
+
   </body>
 </html>

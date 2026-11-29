@@ -2,23 +2,50 @@
 <html>
   <head>
     <title><%= title %></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="/stylesheets/style.css" />
   </head>
   <body>
-    <h1><%= title %></h1>
 
-    <h2>Are you sure you want to delete this assignment?</h2>
+   <%- include('partials/header') %>
 
-    <p><strong>Assignment:</strong> <%= assignment.title %></p>
-    <p><strong>Course:</strong> <%= assignment.course %></p>
+    <main class="delete-page">
 
-    <form action="/assignments/<%= assignment._id %>/delete" method="POST">
-      <button type="submit">Yes, Delete Assignment</button>
-    </form>
+      <div class="delete-card">
 
-    <br>
+        <h1>🗑️Delete Assignment🗑️</h1>
 
-    <a href="/assignments">Cancel and Go Back</a>
+        <h2>Are you sure?</h2>
 
+        <p>
+          You are about to delete the following assignment.
+          This action cannot be undone.
+        </p>
+
+        <div class="delete-details">
+          <p><strong>Assignment:</strong> <%= assignment.title %></p>
+          <p><strong>Course:</strong> <%= assignment.course %></p>
+        </div>
+
+        <div class="delete-actions">
+
+          <form action="/assignments/<%= assignment._id %>/delete" method="POST">
+            <button type="submit" class="confirm-delete-button">
+              Yes, Delete Assignment
+            </button>
+          </form>
+
+          <a href="/assignments" class="cancel-button">
+            Cancel and Go Back
+          </a>
+
+        </div>
+
+      </div>
+
+    </main>
+
+  <%- include('partials/footer') %>
   </body>
 </html>
