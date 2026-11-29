@@ -20,6 +20,9 @@
           <p><strong>Due Date:</strong> <%= assignment.dueDate.toDateString() %></p>
           <p><strong>Priority:</strong> <%= assignment.priority %></p>
           <p><strong>Status:</strong> <%= assignment.status %></p>
+          
+          <a href="/assignments/<%= assignment._id %>/edit">Edit Assignment</a>
+          <a href="/assignments/<%= assignment._id %>/delete">Delete Assignment</a>
         </div>
         <hr>
       <% }); %>
