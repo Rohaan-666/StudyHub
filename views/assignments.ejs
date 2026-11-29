@@ -9,10 +9,10 @@
   <body>
     <%- include('partials/header') %>
 
-    <main class="assignments-page">
-      <h1>Assignment Directory</h1>
+    <main class="assignments-page container">
+      <h1 class="mb-3">Assignment Directory</h1>
 
-      <h2>All Assignments</h2>
+      <h2 class="mb-3">All Assignments</h2>
       <div class="add-assignment-button">
       <a href="/assignments/new" class="home-button add-button">+ Add New Assignment</a>
       </div>
@@ -30,7 +30,7 @@
 
           <% assignments.forEach(function(assignment) { %>
 
-            <div class="assignment-card">
+            <div class="assignment-card mb-3">
 
               <div class="assignment-info">
                 <h2><%= assignment.title %></h2>

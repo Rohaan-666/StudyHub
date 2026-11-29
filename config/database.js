@@ -8,4 +8,5 @@ mongoose.connect(process.env.MONGODB_URI)
   })
   .catch(function(err) {
     console.log('MongoDB connection error:', err);
+    process.exit(1);
   });
